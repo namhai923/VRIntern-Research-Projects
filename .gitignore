@@ -1,0 +1,17 @@
+# Common rules only. Stack-specific rules go in each project's own .gitignore.
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+.vscode/
+.vs/
+*.swp
