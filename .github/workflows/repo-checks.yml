@@ -1,0 +1,42 @@
+name: Repo checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  repo-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: No files over 10 MB
+        run: |
+          big=$(find . -path ./.git -prune -o -type f -size +10M -print)
+          if [ -n "$big" ]; then
+            echo "Too large. Store these elsewhere and link to them:"
+            echo "$big"
+            exit 1
+          fi
+
+      - name: Each project has a README and is in the index
+        run: |
+          fail=0
+          for dir in projects/*/; do
+            [ -d "$dir" ] || continue
+            name=$(basename "$dir")
+            if [ ! -f "projects/$name/README.md" ]; then
+              echo "$name: README.md is missing"
+              fail=1
+            fi
+            if ! grep -qF -e "(projects/$name)" -e "(projects/$name/)" README.md; then
+              echo "$name: add a link to projects/$name in the root README.md table"
+              fail=1
+            fi
+          done
+          exit $fail
