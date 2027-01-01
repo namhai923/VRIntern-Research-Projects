@@ -1,0 +1,34 @@
+# Example only: GitHub does not run this file from here.
+# Copy it to .github/workflows/my-project.yml, replace every "my-project",
+# and replace the steps with the ones for your stack.
+#
+# Do not make this a required check. It is skipped when a pull request does not
+# touch the project, and a skipped required workflow blocks merging.
+
+name: my-project
+
+on:
+  pull_request:
+    paths:
+      - "projects/my-project/**"
+      - ".github/workflows/my-project.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: projects/my-project
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      # Replace with your install, lint and test commands.
+      - name: Test
+        run: |
+          echo "Add your test commands here"
+          exit 1

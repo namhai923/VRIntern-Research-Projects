@@ -6,7 +6,7 @@
 2. Copy the template: `cp -r project-template projects/my-project`
 3. Fill in `projects/my-project/README.md`.
 4. Add a `.gitignore` for your stack in the project folder. [github/gitignore](https://github.com/github/gitignore) has ready-made ones.
-5. Add a row to the table in the root `README.md`.
+5. Add a row to the table in the root `README.md`, with the name as a link: `[my-project](projects/my-project)`.
 6. Add a line to `.github/CODEOWNERS`.
 7. Open a pull request.
 
@@ -18,6 +18,12 @@ Name the folder after the project, not its owner. Use lowercase words joined by 
 - Do not import code from another project.
 - Change one project per pull request.
 - Ask the owner before changing someone else's project.
+
+## Checks
+
+`repo-checks` runs on every pull request. It fails if a file is over 10 MB, or if a project has no README or no link in the root `README.md`.
+
+To test your own project, copy `.github/project-workflow.example.yml` to `.github/workflows/<project>.yml` and edit it. It then runs only when your project changes.
 
 ## Naming
 
